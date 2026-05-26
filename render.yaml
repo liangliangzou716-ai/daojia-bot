@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: daojia-feishu-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: FEISHU_APP_ID
+        sync: false
+      - key: FEISHU_APP_SECRET
+        sync: false
+      - key: FEISHU_VERIFICATION_TOKEN
+        sync: false
+      - key: FEISHU_BASE_URL
+        value: https://open.feishu.cn
+      - key: SESSION_DIR
+        value: /data/sessions
